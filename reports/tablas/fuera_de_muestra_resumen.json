@@ -1,0 +1,16 @@
+{
+  "modelo": "ensamble",
+  "periodo": [
+    "2025-07-01",
+    "2026-06-30"
+  ],
+  "metricas": {
+    "MAE": 97.771,
+    "RMSE": 190.378,
+    "sMAPE_%": 16.415,
+    "Sesgo": -19.612,
+    "MedAE": 50.181,
+    "MASE": 0.236,
+    "mejora_vs_naive_d7_%": 43.703
+  }
+}
