@@ -1,0 +1,21 @@
+{
+  "modelo_elegido": "ensamble",
+  "holdout": {
+    "MAE": 127.924,
+    "RMSE": 222.334,
+    "sMAPE_%": 17.203,
+    "Sesgo": -15.395,
+    "MedAE": 72.8,
+    "MASE": 0.256,
+    "mejora_vs_naive_d7_%": 38.07
+  },
+  "validacion": {
+    "MAE": 170.278,
+    "RMSE": 260.602,
+    "sMAPE_%": 23.271,
+    "Sesgo": -57.931,
+    "MedAE": 100.198,
+    "MASE": 0.341,
+    "mejora_vs_naive_d7_%": 39.078
+  }
+}
