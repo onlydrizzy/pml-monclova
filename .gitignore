@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+data/processed/*
+!data/processed/.gitkeep
+reports/pronostico_predicciones.parquet

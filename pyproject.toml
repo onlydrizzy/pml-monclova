@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pml-monclova"
+version = "1.0.0"
+description = "Pronóstico día en adelanto del PML de CENACE en los nodos de Monclova"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26", "pandas>=2.1", "pyarrow>=14", "pyyaml>=6", "holidays>=0.40", "scipy>=1.11",
+  "scikit-learn>=1.4", "statsmodels>=0.14", "statsforecast>=1.7", "lightgbm>=4.1",
+  "matplotlib>=3.8", "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jupyter", "nbconvert", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::RuntimeWarning"]

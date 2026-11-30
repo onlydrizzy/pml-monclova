@@ -1,0 +1,30 @@
+project:
+  seed: 42
+
+data:
+  start: "2024-01-01"
+  end: "2025-06-30"
+  markets: [MDA, MTR]           # día en adelanto y tiempo real
+  nodes: [06AEO-115, 06AHM-400, 06FRO-115, 06GRA-115, 06MON-115, 06MON-230, 06RGS-115, 06TKS-115, 06XOC-115]
+  raw_path: data/raw/pml_monclova.csv.gz   # extracto versionado; `make data` lo vuelve a descargar
+  processed_path: data/processed/pml_monclova.parquet
+
+forecast:
+  target_market: MDA
+  info_lag_days: {MDA: 1, MTR: 8}   # último día observable al pronosticar el día D: D-1 (MDA), D-8 (MTR, publicado en D+7)
+  target_transform: asinh           # asinh | none
+  backtest:
+    test_start: "2025-01-01"        # folds mensuales ene-jun 2025, ventana de entrenamiento expansiva
+    fold_freq: MS
+    holdout_start: "2025-04-01"     # ene-mar = selección de modelo, abr-jun = holdout intacto
+  models: [naive_d1, naive_d7, mstl, ridge, lightgbm]
+  quantiles: [0.1, 0.9]
+
+# Validación fuera de muestra: el diseño elegido arriba se congela y se evalúa en un año posterior al periodo del
+# reto, con el mismo protocolo (reentrenamiento mensual, ventana expansiva). Ninguna decisión se toma con este periodo.
+out_of_sample:
+  start: "2025-07-01"
+  end: "2026-06-30"
+  raw_path: data/raw/pml_monclova_mda_fuera_de_muestra.csv.gz   # solo MDA; `make data` lo vuelve a descargar
+
+reports_dir: reports
